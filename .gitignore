@@ -1,0 +1,30 @@
+# NetBeans specific
+/nbproject/private/
+/build/
+/dist/
+/nbbuild/
+/nbdist/
+/.nb-gradle/
+
+# Maven target folder
+/target/
+
+# Logs
+*.log
+
+# IDE files
+*.iml
+/.idea/
+/.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Java class files
+*.class
+
+# Packaged files
+*.jar
+*.war
+*.ear

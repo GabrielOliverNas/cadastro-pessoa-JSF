@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <f:metadata>
+        <f:viewAction action="#{pessoaBean.prepararNovoCadastro}" />
+    </f:metadata>
+
+    <h:head>
+        <title>Cadastro de Pessoa</title>
+    </h:head>
+    
+    <h:form id="formAcoes" style="margin-bottom: 15px;">
+        <p:commandButton value="Listar Pessoas" action="index?faces-redirect=true" style="margin-bottom:10px; margin-right: 10px" />
+        <p:commandButton value="Endereços" action="endereco?faces-redirect=true" style="margin-bottom:10px" />
+    </h:form>
+
+    <h:body>
+        <h:form id="formCadastroPessoa" style="align-items: center; display: flex; gap: 10px; flex-direction: column; gap: 10px;">
+
+            <p:panel header="Cadastrar Pessoa" style="width:500px; display: flex; flex-direction: column; gap: 10px;">
+                
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <p:messages id="msgs" showDetail="true" />
+                    
+                    <p:inputText value="#{pessoaBean.pessoa.nome}" placeholder="Nome *" required="true" label="Nome" style="width:100%" />
+                    <p:inputText value="#{pessoaBean.pessoa.idade}" placeholder="Idade *" required="true" label="Idade" style="width:100%" />
+                    <p:outputLabel value="Sexo *" for="#{pessoaBean.pessoa.sexo}" style="margin-top:10px; display:block;" />
+                    <p:selectOneMenu value="#{pessoaBean.pessoa.sexo}" required="true" label="Sexo" style="width:100%">
+                        <f:selectItem itemLabel="Selecione" itemValue="" noSelectionOption="true" />
+                        <f:selectItem itemLabel="Masculino" itemValue="M" />
+                        <f:selectItem itemLabel="Feminino" itemValue="F" />
+                        <f:selectItem itemLabel="Outro" itemValue="O" />
+                    </p:selectOneMenu>
+                    <p:outputLabel value="Endereços" for="enderecos" style="margin-top:10px; display:block;" />
+                    <p:selectCheckboxMenu id="enderecos" label="Selecione os endereços" value="#{pessoaBean.enderecosSelecionados}" style="width:100%" required="true">
+                        <f:selectItems value="#{pessoaBean.todosEnderecos}" var="end" itemLabel="#{end.estado} - #{end.cidade} - #{end.logradouro}" itemValue="#{end}" />
+                    </p:selectCheckboxMenu>
+                </div>
+
+                <p:commandButton value="Salvar" action="#{pessoaBean.salvar}" style="margin-top:10px; width:100%" update="@form" process="@form" />
+            </p:panel>
+        </h:form>
+        
+    </h:body>
+</html>

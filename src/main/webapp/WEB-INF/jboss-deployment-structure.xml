@@ -1,0 +1,11 @@
+<jboss-deployment-structure>
+    <deployment>
+        <exclusions>
+            <module name="jakarta.faces.api"/>
+            <module name="jakarta.faces"/>
+        </exclusions>
+        <dependencies>
+            <module name="javax.faces.api" slot="main"/>
+        </dependencies>
+    </deployment>
+</jboss-deployment-structure>
